@@ -1,0 +1,38 @@
+1.install ptp
+
+sudo apt install linuxptp -y
+
+2.make it service on auto boot
+
+create service file
+
+sudo nano /etc/systemd/system/ptp4l.service
+
+                                                                       
+[Unit]
+Description=PTP4L Service for Precision Time Protocol
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/ptp4l -i eth0 -f /etc/linuxptp/ptp4l.conf -m -S -2 -E
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target
+
+3.reload
+
+sudo systemctl daemon-reload
+
+4.enable service
+
+sudo systemctl enable ptp4l.service
+sudo systemctl start ptp4l.service
+sudo systemctl start ptp4l.service
+
+
+
+

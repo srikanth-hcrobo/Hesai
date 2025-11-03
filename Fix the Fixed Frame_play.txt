@@ -1,0 +1,67 @@
+ Fix the Fixed Frame
+
+At the top-left of RViz2, look for “Fixed Frame” (it’s often set to map by default).
+Change it to:
+
+lidar_points
+
+
+or
+
+base_link
+
+
+If neither works, temporarily type:
+
+lidar_points
+
+
+(manually entering a non-existing frame forces RViz2 to visualize raw data anyway.)
+
+Add the PointCloud2 display
+
+In the RViz2 Displays panel:
+
+Click Add → By Topic → /lidar_points
+OR manually add:
+
+Display Type: PointCloud2
+
+Topic: /lidar_points
+
+In the PointCloud2 settings:
+
+Style: Points
+
+Size (m): 0.05
+
+Color Transformer: Intensity or XYZ (try both)
+
+If still blank, set:
+
+Decay Time: 5.0
+
+Queue Size: 10
+
+
+ Proper TF Setup
+
+If you want to keep map as the fixed frame (for SLAM or robot navigation),
+you need to publish a static transform between map and hesai_lidar:
+
+Run this in a terminal:
+
+ros2 run tf2_ros static_transform_publisher 0 0 0 0 0 0 map hesai_lidar
+
+
+That command says:
+
+Translation: 0 0 0
+
+Rotation: 0 0 0
+
+Parent frame: map
+
+Child frame: hesai_lidar
+
+You can adjust the translation and rotation later when you know your LiDAR’s position relative to map.
